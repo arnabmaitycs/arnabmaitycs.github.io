@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnab Maity · Computer Vision & Biometrics</title>
+<meta name="description" content="Arnab Maity is a research engineer working on latent fingerprint identification, synthetic-media verification and production ML systems.">
+<meta property="og:title" content="Arnab Maity">
+<meta property="og:description" content="Research engineer · computer vision, biometrics and media forensics.">
+<meta property="og:image" content="assets/arnab.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317160F'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23F2EFE7' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EFE7; --paper-2:#E8E4D8; --ink:#17160F; --ink-2:#3A382F; --muted:#6E695D;
+  --rule:#D2CCBC; --accent:#B4381A;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --max:1180px; --gutter:clamp(20px,4vw,48px);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#12120F; --paper-2:#1B1B17; --ink:#ECE7DA; --ink-2:#CDC7B8; --muted:#958F81; --rule:#2F2E28; --accent:#E2714E; }
+  :root .ridges path{stroke-opacity:.2}
+}
+*{box-sizing:border-box}
+html{background:var(--paper); color:var(--ink); scroll-behavior:smooth; scroll-padding-top:72px}
+body{margin:0; font-family:var(--serif); font-size:19px; line-height:1.55; font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:clip}
+a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
+a:hover{color:var(--accent)}
+::selection{background:var(--accent); color:var(--paper)}
+img{display:block; max-width:100%}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--gutter)}
+.mono{font-family:var(--mono); font-size:12.5px; letter-spacing:.02em}
+.label{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid transparent; transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--rule)}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; height:64px}
+.brand{font-size:19px; text-decoration:none; letter-spacing:-.005em}
+.brand em{font-style:italic; color:var(--muted)}
+.nav{display:flex; gap:28px; font-family:var(--mono); font-size:12.5px}
+.nav a{text-decoration:none; color:var(--ink-2); position:relative; padding:4px 0}
+.nav a.active{color:var(--ink)}
+.nav a.active::after{content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--accent)}
+.nav a:hover{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(32px,6vw,88px);
+  align-items:end; padding:clamp(48px,9vw,120px) 0 clamp(48px,7vw,88px)}
+.kicker{margin:0 0 28px}
+.kicker span{color:var(--accent)}
+h1{font-weight:300; font-size:clamp(60px,10.5vw,148px); line-height:.9; letter-spacing:-.035em; margin:0 0 36px}
+h1 i{font-weight:300}
+.lede{font-size:clamp(22px,2.2vw,27px); line-height:1.38; font-weight:300; color:var(--ink); margin:0 0 22px; max-width:30ch}
+.now{color:var(--ink-2); margin:0 0 36px; max-width:46ch; font-size:18px}
+.links{display:flex; flex-wrap:wrap; gap:10px 26px; font-family:var(--mono); font-size:13px}
+.links a{text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:3px}
+.links a:hover{border-color:var(--accent)}
+
+.portrait{position:relative; margin:0; justify-self:end; width:100%; max-width:420px}
+.portrait .frame{position:relative; z-index:1; background:var(--paper-2); outline:1px solid var(--rule); outline-offset:10px}
+.portrait img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 18%; filter:saturate(.85) contrast(1.02)}
+.portrait figcaption{position:relative; z-index:1; display:flex; justify-content:space-between; margin-top:22px}
+.ridges{position:absolute; z-index:0; left:50%; top:46%; width:185%; aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none}
+.ridges path{fill:none; stroke:var(--ink); stroke-opacity:.13; stroke-width:1.4; stroke-linecap:round}
+.ridges circle{fill:none; stroke:var(--accent); stroke-width:1.4; opacity:.85}
+
+.facts{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--ink); }
+.facts div{padding:18px 20px 22px 0}
+.facts div + div{padding-left:20px; border-left:1px solid var(--rule)}
+.facts p{margin:8px 0 0; font-size:17px; line-height:1.35}
+
+/* ---------- sections ---------- */
+section.block{display:grid; grid-template-columns:200px minmax(0,1fr); gap:clamp(24px,5vw,72px);
+  padding:clamp(64px,9vw,112px) 0; border-top:1px solid var(--rule)}
+.block > header{align-self:start; position:sticky; top:96px}
+.block > header .n{color:var(--accent)}
+.block > header h2{font-weight:400; font-size:30px; letter-spacing:-.01em; line-height:1.1; margin:10px 0 0}
+h3{font-weight:400; letter-spacing:-.01em}
+
+/* publication */
+.pub-venue{margin:0 0 14px}
+.pub-title{font-size:clamp(28px,3.3vw,42px); line-height:1.12; font-weight:400; letter-spacing:-.02em; margin:0 0 18px; max-width:24ch}
+.pub-authors{color:var(--ink-2); margin:0 0 6px}
+.pub-authors b{font-weight:500; color:var(--ink)}
+.pub-meta{color:var(--muted); font-style:italic; margin:0 0 24px; font-size:18px}
+.pub-links{display:flex; gap:22px; flex-wrap:wrap; margin-bottom:40px}
+.pub-links a{font-family:var(--mono); font-size:13px; text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:3px}
+.pub-links a:hover{border-color:var(--accent)}
+.abstract{max-width:62ch; color:var(--ink-2); margin:0 0 40px}
+.status{display:inline-block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--accent); border:1px solid currentColor; padding:2px 7px; margin-left:10px; vertical-align:3px}
+
+.pipe{display:grid; grid-template-columns:1fr 1.15fr 1.35fr 1fr 1.1fr; border:1px solid var(--ink); font-family:var(--mono); font-size:12px; line-height:1.45}
+.pipe > div{padding:16px 16px 18px; position:relative}
+.pipe > div + div{border-left:1px solid var(--rule)}
+.pipe > div + div::before{content:"→"; position:absolute; left:-8px; top:14px; background:var(--paper); color:var(--accent); width:15px; text-align:center}
+.pipe .step{display:block; color:var(--muted); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px}
+.pipe strong{display:block; font-family:var(--serif); font-weight:400; font-size:17px; color:var(--ink); margin-bottom:4px; letter-spacing:0}
+.pipe .branch{display:grid; gap:10px}
+.pipe .branch div{border:1px dashed var(--rule); padding:8px 10px}
+.pipe-cap{margin-top:12px; color:var(--muted)}
+
+/* experience */
+.roles{display:grid; gap:56px}
+.role{display:grid; grid-template-columns:150px minmax(0,1fr); gap:28px}
+.role .when{padding-top:6px; color:var(--muted)}
+.role h3{font-size:27px; margin:0 0 4px; line-height:1.2}
+.role .org{color:var(--ink-2); margin:0 0 4px; font-style:italic}
+.role .note{color:var(--muted); font-size:16px; margin:0 0 16px}
+.role ul{margin:16px 0 0; padding:0; list-style:none}
+.role li{position:relative; padding-left:22px; margin:0 0 9px; color:var(--ink-2)}
+.role li::before{content:""; position:absolute; left:0; top:.78em; width:10px; height:1px; background:var(--accent)}
+
+/* projects */
+.projects{border-bottom:1px solid var(--rule)}
+.proj{display:grid; grid-template-columns:52px minmax(0,1fr) 150px; gap:24px; padding:36px 0; border-top:1px solid var(--rule)}
+.proj:first-child{border-top-color:var(--ink)}
+.proj .idx{color:var(--muted); padding-top:9px}
+.proj h3{font-size:clamp(26px,2.6vw,33px); margin:0; line-height:1.15; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px}
+.proj h3 .yr{font-family:var(--mono); font-size:12.5px; color:var(--muted); letter-spacing:.02em}
+.proj .sub{margin:4px 0 0; color:var(--muted); font-style:italic; font-size:17px}
+.proj p.desc{margin:14px 0 16px; color:var(--ink-2); max-width:64ch}
+.stack{display:flex; flex-wrap:wrap; gap:6px 0; margin:0; padding:0; list-style:none; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.stack li:not(:last-child)::after{content:"/"; margin:0 9px; color:var(--rule)}
+.proj .go{justify-self:end; padding-top:10px; font-family:var(--mono); font-size:12.5px; text-decoration:none; white-space:nowrap}
+.proj .go span{display:inline-block; transition:transform .2s}
+.proj:hover h3 .t{color:var(--accent)}
+.proj .go:hover span{transform:translate(2px,-2px)}
+.track{margin:22px 0 6px; max-width:560px}
+.track svg{width:100%; height:auto; overflow:visible}
+.track .base{fill:var(--paper-2); stroke:var(--rule)}
+.track .tick{stroke:var(--rule)}
+.track .hit{fill:var(--accent); opacity:.9}
+.track text{font-family:var(--mono); font-size:10px; fill:var(--muted); letter-spacing:.04em}
+.track text.hl{fill:var(--accent)}
+.minor-head{margin:44px 0 0; padding-top:0}
+
+/* skills + education */
+.skills{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; margin:0}
+.skills div{padding:16px 0 18px; border-top:1px solid var(--rule)}
+.skills dt{margin-bottom:6px}
+.skills dd{margin:0; color:var(--ink-2)}
+.edu{margin:0; padding:0; list-style:none}
+.edu li{display:grid; grid-template-columns:150px minmax(0,1fr) auto; gap:28px; padding:22px 0; border-top:1px solid var(--rule)}
+.edu li:first-child{border-top-color:var(--ink)}
+.edu .when{color:var(--muted); padding-top:5px}
+.edu h3{margin:0; font-size:23px; line-height:1.25}
+.edu p{margin:4px 0 0; color:var(--ink-2); font-size:17px}
+.edu .score{color:var(--muted); padding-top:5px}
+.sub-h{margin:56px 0 16px}
+
+/* contact */
+.contact h2.big{font-weight:300; font-size:clamp(40px,6.4vw,84px); line-height:1; letter-spacing:-.03em; margin:0 0 28px}
+.contact h2.big a{text-decoration:none; background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat; transition:background-size .35s}
+.contact h2.big a:hover{background-size:100% 1px; color:var(--ink)}
+.contact p{max-width:52ch; color:var(--ink-2); margin:0 0 32px}
+
+footer{border-top:1px solid var(--rule); padding:28px 0 40px}
+footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:var(--muted)}
+
+/* load-in */
+@media (prefers-reduced-motion: no-preference){
+  .rise{opacity:0; transform:translateY(14px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.45s}
+  @keyframes rise{to{opacity:1; transform:none}}
+  .ridges{opacity:0; animation:fade 2.2s .3s ease forwards}
+  @keyframes fade{to{opacity:1}}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .pipe{grid-template-columns:1fr}
+  .pipe > div + div{border-left:0; border-top:1px solid var(--rule)}
+  .pipe > div + div::before{content:"↓"; left:16px; top:-11px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(3){padding-left:0; border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width: 820px){
+  body{font-size:18px}
+  .nav{display:none}
+  .hero{grid-template-columns:1fr; align-items:start}
+  .portrait{justify-self:start; max-width:340px; order:-1; margin-bottom:12px}
+  section.block{grid-template-columns:1fr}
+  .block > header{position:static}
+  .role, .edu li{grid-template-columns:1fr; gap:6px}
+  .edu .score{padding-top:0}
+  .proj{grid-template-columns:1fr; gap:6px}
+  .proj .idx{padding-top:0}
+  .proj .go{justify-self:start; padding-top:6px}
+  .skills{grid-template-columns:1fr}
+}
+@media (max-width: 480px){
+  .facts{grid-template-columns:1fr}
+  .facts div, .facts div + div{padding-left:0; border-left:0}
+  .facts div + div{border-top:1px solid var(--rule)}
+}
+@media print{
+  .top, .ridges{display:none}
+  section.block{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">Arnab Maity <em>/ research engineer</em></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== hero ===== -->
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <p class="kicker label rise">Computer vision <span>·</span> Biometrics <span>·</span> Media forensics</p>
+      <h1 class="rise d1">Arnab<br><i>Maity</i></h1>
+      <p class="lede rise d2">I work on fingerprint recognition, synthetic-media verification, and the backend systems that move those models from a notebook into production.</p>
+      <p class="now rise d3">Senior Research Engineer at Faceoff Technologies, New Delhi. Undergraduate in Computer Science at Ramakrishna Mission Vidyamandira, Belur Math, with a minor in Mathematics and Statistics.</p>
+      <div class="links rise d4">
+        <a href="mailto:arnabmaity.cs@gmail.com">Email</a>
+        <a href="https://github.com/arnabmaity256" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://arxiv.org/abs/2511.08119" target="_blank" rel="noopener">arXiv ↗</a>
+        <a href="assets/Arnab_Maity_CV.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
+      </div>
+    </div>
+
+    <figure class="portrait rise d2">
+      <svg class="ridges" id="ridges" viewBox="0 0 800 800" aria-hidden="true"></svg>
+      <div class="frame"><img src="assets/arnab.webp" alt="Portrait of Arnab Maity" width="420" height="525"></div>
+      <figcaption class="label"><span>Fig. 1</span><span>Howrah, West Bengal</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="facts rise d5">
+    <div><span class="label">Currently</span><p>Faceoff Technologies, New Delhi</p></div>
+    <div><span class="label">Published</span><p>CVIP 2025, IIT Ropar</p></div>
+    <div><span class="label">Fellowship</span><p>IASc · INSA · NASI SRFP 2025</p></div>
+    <div><span class="label">Studying</span><p>B.Sc. (Hons.) Computer Science</p></div>
+  </div>
+
+  <!-- ===== research ===== -->
+  <section class="block" id="research">
+    <header><span class="label"><span class="n">01</span> &nbsp;Research</span><h2>Selected publication</h2></header>
+    <div>
+      <p class="pub-venue label">CVIP 2025 &nbsp;·&nbsp; 10th IAPR International Conference on Computer Vision and Image Processing</p>
+      <h3 class="pub-title">LatentPrintFormer: A Hybrid CNN–Transformer with Spatial Attention for Latent Fingerprint Identification</h3>
+      <p class="pub-authors"><b>Arnab Maity</b>, Manasa, Pavan Kumar C, and Raghavendra Ramachandra</p>
+      <p class="pub-meta">IIT Ropar, India, December 2025 <span class="status">Accepted</span></p>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2511.08119" target="_blank" rel="noopener">arXiv:2511.08119 ↗</a>
+        <a href="https://doi.org/10.48550/arXiv.2511.08119" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://github.com/arnabmaity256/latent_fingerprint" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+      <p class="abstract">Latent prints lifted from crime scenes are partial, smudged and buried in background noise, which makes matching them against clean rolled or slap prints difficult. LatentPrintFormer enhances each probe with orientation-guided Gabor filtering, then combines an EfficientNet-B0 branch with spatial attention, for local ridge detail, and a Swin-Tiny transformer, for the global ridge flow. Probes are matched against an enrolled gallery by cosine similarity and evaluated on Rank-N accuracy, ROC and equal error rate.</p>
+
+      <div class="pipe" role="img" aria-label="Pipeline: latent probe, enhancement, two-branch encoder, embedding, gallery match">
+        <div><span class="step">Input</span><strong>Latent probe</strong>Partial, noisy print</div>
+        <div><span class="step">Enhance</span><strong>Context-aware</strong>Orientation field guides Gabor filtering and binarisation</div>
+        <div><span class="step">Encode</span>
+          <div class="branch">
+            <div><strong>EfficientNet-B0</strong>+ spatial attention, local ridges</div>
+            <div><strong>Swin-Tiny</strong>global topology</div>
+          </div>
+        </div>
+        <div><span class="step">Represent</span><strong>Embedding</strong>Single feature vector per print</div>
+        <div><span class="step">Identify</span><strong>Gallery match</strong>Cosine similarity, Rank-N, ROC, EER</div>
+      </div>
+      <p class="pipe-cap mono">Fig. 2 &nbsp;Identification pipeline, simplified.</p>
+    </div>
+  </section>
+
+  <!-- ===== experience ===== -->
+  <section class="block" id="experience">
+    <header><span class="label"><span class="n">02</span> &nbsp;Experience</span><h2>Research &amp; work</h2></header>
+    <div class="roles">
+      <article class="role">
+        <div class="when mono">Apr 2025 – Present</div>
+        <div>
+          <h3>Senior Research Engineer</h3>
+          <p class="org">Faceoff Technologies Private Limited, New Delhi</p>
+          <ul>
+            <li>Developed and deployed a scalable multimodal ML model for synthetic fraud prevention and detection.</li>
+            <li>Built the Django REST API that serves the model for deployment and integration.</li>
+            <li>Maintain and monitor the ML pipelines, containerised with Docker.</li>
+            <li>Research and engineering on synthetic-media verification, forensic signal analysis and biometric consent tooling such as face anonymisation.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when mono">May – Jul 2025</div>
+        <div>
+          <h3>Summer Research Fellow</h3>
+          <p class="org">Indian Institute of Information Technology Dharwad, Karnataka</p>
+          <p class="note">Science Academies’ Summer Research Fellowship Programme, supported by the Indian Academy of Sciences, Indian National Science Academy and The National Academy of Sciences, India.</p>
+          <ul>
+            <li>Designed and implemented LatentPrintFormer under the guidance of Dr. Pavan Kumar C (IIIT Dharwad) and Prof. Raghavendra Ramachandra (NTNU, Norway).</li>
+            <li>Wrote the resulting paper, accepted at CVIP 2025.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== projects ===== -->
+  <section class="block" id="projects">
+    <header><span class="label"><span class="n">03</span> &nbsp;Projects</span><h2>Things I’ve built</h2></header>
+    <div>
+      <div class="projects">
+        <article class="proj">
+          <span class="idx mono">01</span>
+          <div>
+            <h3><span class="t">ABHIJÑĀNA</span><span class="yr">2026</span></h3>
+            <p class="sub">अभिज्ञान, “recognition of the known”</p>
+            <p class="desc">A registry and verification system for flagged synthetic media. It is deliberately not a deepfake detector: once a competent authority declares a video fake, the system fingerprints it and recognises that footage wherever it reappears, whether trimmed, re-encoded or spliced into a longer video, and reports the exact time range where it occurs. Every action is signed and written to a hash-chained audit ledger.</p>
+            <div class="track" aria-hidden="true">
+              <svg viewBox="0 0 560 52">
+                <text x="0" y="10">query video</text>
+                <text x="560" y="10" text-anchor="end" class="hl">registered clip located</text>
+                <rect class="base" x="0.5" y="18.5" width="559" height="14"/>
+                <g id="ticks"></g>
+                <rect class="hit" x="232" y="18" width="118" height="15"/>
+                <text x="232" y="48">t₀</text><text x="350" y="48" text-anchor="end">t₁</text>
+              </svg>
+            </div>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>FFmpeg</li><li>pHash</li><li>Chromaprint</li><li>FAISS</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>React</li><li>ed25519</li></ul>
+          </div>
+          <a class="go" href="https://github.com/arnabmaity256/ABHIJNANA" target="_blank" rel="noopener">Source <span>↗</span></a>
+        </article>
+
+        <article class="proj">
+          <span class="idx mono">02</span>
+          <div>
+            <h3><span class="t">Latent Fingerprint Recognition</span><span class="yr">2025</span></h3>
+            <p class="desc">The research code behind LatentPrintFormer: context-aware enhancement of latent prints, training of the hybrid EfficientNet and Swin Transformer model on rolled and slap prints, and an evaluation harness reporting Rank-K accuracy, ROC AUC and EER.</p>
+            <ul class="stack"><li>PyTorch</li><li>timm</li><li>EfficientNet-B0</li><li>Swin Transformer</li><li>Gabor filtering</li></ul>
+          </div>
+          <a class="go" href="https://github.com/arnabmaity256/latent_fingerprint" target="_blank" rel="noopener">Source <span>↗</span></a>
+        </article>
+
+        <article class="proj">
+          <span class="idx mono">03</span>
+          <div>
+            <h3><span class="t">Smart Energy Audit</span><span class="yr">2026</span></h3>
+            <p class="desc">Dual-tier IoT energy auditing that runs entirely on local hardware. An Arduino Uno reads a PZEM-004T meter and sends checksummed frames across a level shifter to an ESP32 gateway, which publishes over MQTT. A Python ingester writes readings to InfluxDB and an audit log to SQLite, with provisioned Grafana dashboards on top. Includes a hardware simulator for testing without the meter.</p>
+            <ul class="stack"><li>C++ (Arduino, ESP32)</li><li>Python</li><li>MQTT</li><li>InfluxDB</li><li>SQLite</li><li>Grafana</li><li>Docker</li></ul>
+          </div>
+          <a class="go" href="https://github.com/arnabmaity256/smart-energy-audit" target="_blank" rel="noopener">Source <span>↗</span></a>
+        </article>
+
+        <article class="proj">
+          <span class="idx mono">04</span>
+          <div>
+            <h3><span class="t">OMR Mark</span><span class="yr">2026</span></h3>
+            <p class="desc">A web application for grading OMR answer sheets. Examiners set up exams and answer keys, upload scanned sheets, review each scan and see results on a dashboard, with a lab workbench for testing recognition.</p>
+            <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>React</li><li>Tailwind CSS</li><li>Recharts</li><li>Docker</li></ul>
+          </div>
+          <a class="go" href="https://github.com/arnabmaity256/omr_mark" target="_blank" rel="noopener">Source <span>↗</span></a>
+        </article>
+
+        <article class="proj">
+          <span class="idx mono">05</span>
+          <div>
+            <h3><span class="t">Library Management System</span><span class="yr">2025</span></h3>
+            <p class="desc">Software engineering course project: a desktop application with separate librarian and member dashboards, book and copy management, member records and circulation.</p>
+            <ul class="stack"><li>C#</li><li>.NET Windows Forms</li></ul>
+          </div>
+          <a class="go" href="https://github.com/arnabmaity256/Library_Management_System" target="_blank" rel="noopener">Source <span>↗</span></a>
+        </article>
+
+        <article class="proj">
+          <span class="idx mono">06</span>
+          <div>
+            <h3><span class="t">ML Programs</span><span class="yr">2026</span></h3>
+            <p class="desc">Implementations of core supervised learning methods: k-nearest-neighbour classifiers written from scratch for flower and fruit datasets, plus linear and logistic regression.</p>
+            <ul class="stack"><li>Python</li><li>Jupyter</li></ul>
+          </div>
+          <a class="go" href="https://github.com/arnabmaity256/ML_Programs" target="_blank" rel="noopener">Source <span>↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== background ===== -->
+  <section class="block" id="background">
+    <header><span class="label"><span class="n">04</span> &nbsp;Background</span><h2>Skills &amp; education</h2></header>
+    <div>
+      <dl class="skills">
+        <div><dt class="label">Languages</dt><dd>Python, C, Java</dd></div>
+        <div><dt class="label">Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, OpenCV</dd></div>
+        <div><dt class="label">Data</dt><dd>Pandas, NumPy, Matplotlib, Seaborn</dd></div>
+        <div><dt class="label">Web &amp; backend</dt><dd>Django, REST APIs, WebSockets, HTML, CSS, JavaScript</dd></div>
+        <div><dt class="label">Infrastructure</dt><dd>Docker, Google Cloud Platform, Linux, Git</dd></div>
+        <div><dt class="label">Research interests</dt><dd>Computer vision, pattern recognition, deep learning, biometrics</dd></div>
+      </dl>
+
+      <p class="label sub-h">Education</p>
+      <ul class="edu">
+        <li>
+          <span class="when mono">2023 – 2027</span>
+          <div><h3>B.Sc. (Hons.) in Computer Science</h3><p>Ramakrishna Mission Vidyamandira, Belur Math, Howrah. Minor in Mathematics and Statistics.</p></div>
+          <span class="score mono">Expected 2027</span>
+        </li>
+        <li>
+          <span class="when mono">2021 – 2023</span>
+          <div><h3>Higher Secondary (WBCHSE)</h3><p>Deulgram Mankur Bakshi High School</p></div>
+          <span class="score mono">84.6%</span>
+        </li>
+        <li>
+          <span class="when mono">2021</span>
+          <div><h3>Secondary (WBBSE)</h3><p>Deulgram Mankur Bakshi High School</p></div>
+          <span class="score mono">81.57%</span>
+        </li>
+      </ul>
+
+      <p class="label sub-h">Activities</p>
+      <ul class="edu">
+        <li>
+          <span class="when mono">Vidyarthi Samsad</span>
+          <div><h3>Member, Seminar Committee</h3><p>Ramakrishna Mission Vidyamandira</p></div>
+          <span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <section class="block contact" id="contact">
+    <header><span class="label"><span class="n">05</span> &nbsp;Contact</span></header>
+    <div>
+      <h2 class="big"><a href="mailto:arnabmaity.cs@gmail.com">arnabmaity.cs<wbr>@gmail.com</a></h2>
+      <p>For research collaboration, engineering work, or questions about any of the projects above, email is the best way to reach me.</p>
+      <div class="links">
+        <a href="https://github.com/arnabmaity256" target="_blank" rel="noopener">github.com/arnabmaity256 ↗</a>
+        <a href="assets/Arnab_Maity_CV.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr">2026</span> Arnab Maity · Howrah, West Bengal</span>
+    <span>Set in Newsreader &amp; IBM Plex Mono</span>
+  </div>
+</footer>
+
+<script>
+/* Fingerprint ridge field: a whorl drawn from perturbed concentric loops,
+   with a few ridge endings left open and marked as minutiae. */
+(function(){
+  const svg = document.getElementById('ridges');
+  if(!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const cx = 400, cy = 410;
+
+  const defs = document.createElementNS(NS,'defs');
+  defs.innerHTML = '<radialGradient id="rg"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
+                 + '<mask id="rm"><rect width="800" height="800" fill="url(#rg)"/></mask>';
+  svg.appendChild(defs);
+  const g = document.createElementNS(NS,'g');
+  g.setAttribute('mask','url(#rm)');
+  g.setAttribute('transform','rotate(-14 400 400)');
+  svg.appendChild(g);
+
+  const rings = 38, gapRings = [];
+  for(let k = 1; k <= rings; k++){
+    const r = 9 + k * 10.2;
+    const p1 = rnd() * 6.28, p2 = rnd() * 6.28;
+    let d = '';
+    for(let i = 0; i <= 180; i++){
+      const t = i / 180 * Math.PI * 2;
+      const wob = 1 + 0.075 * Math.sin(2*t + p1 + k*0.05) + 0.035 * Math.sin(3*t + p2) + (k < 6 ? 0.18*Math.sin(t) : 0);
+      const x = cx + r * wob * Math.cos(t) * 0.88;
+      const y = cy + r * wob * Math.sin(t) * 1.04 - (k < 10 ? (10-k)*3 : 0);
+      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    const path = document.createElementNS(NS,'path');
+    path.setAttribute('d', d + 'Z');
+    g.appendChild(path);
+    if(k > 3 && rnd() < 0.42){
+      const L = path.getTotalLength(), gap = 14 + rnd()*22, off = rnd()*L;
+      path.setAttribute('stroke-dasharray', (L-gap).toFixed(1) + ' ' + gap.toFixed(1));
+      path.setAttribute('stroke-dashoffset', off.toFixed(1));
+      if(k > 7 && k < 28) gapRings.push({path, L, off});
+    }
+  }
+  /* mark a handful of ridge endings */
+  gapRings.sort(() => rnd() - .5).slice(0, 5).forEach(({path, L, off}) => {
+    const at = (L - off + L) % L;           /* where the visible dash ends */
+    const p = path.getPointAtLength(at);
+    const c = document.createElementNS(NS,'circle');
+    c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('r', 6);
+    g.appendChild(c);
+  });
+})();
+
+/* ticks on the ABHIJÑĀNA timeline */
+(function(){
+  const g = document.getElementById('ticks'); if(!g) return;
+  let h = '';
+  for(let x = 28; x < 560; x += 28) h += `<line class="tick" x1="${x}" y1="19" x2="${x}" y2="32"/>`;
+  g.innerHTML = h;
+})();
+
+/* sticky bar rule + active section */
+(function(){
+  const top = document.getElementById('top');
+  const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const links = [...document.querySelectorAll('.nav a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ links.forEach(a => a.classList.remove('active')); map.get(e.target.id)?.classList.add('active'); }
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section.block[id]').forEach(s => io.observe(s));
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
