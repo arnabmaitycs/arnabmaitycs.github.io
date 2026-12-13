@@ -3,7 +3,7 @@
    display), JetBrains Mono for small labels.
    ========================================================================== */
 :root{
-  --brand:#0B2A5B; --accent:#FF7A1A; --soft:#BFE8CF;
+  --brand:#0A1428; --accent:#FF7A1A; --soft:#BFE8CF;
   --ink:#0A1428; --ink-2:#24304A; --muted:#646C7A;
   --paper:#F7F2E8; --card:#FFFDF8; --line:#E6DECF; --tint:#EEE7D9;
   --sans:var(--font-sans), "Helvetica Neue", Arial, sans-serif;
@@ -100,7 +100,7 @@ img{display:block; max-width:100%}
 .pipeline li{counter-increment:step; display:flex; gap:8px; align-items:baseline; padding:10px 12px; border:1px solid rgba(255,255,255,.18); border-radius:12px; color:#fff}
 .pipeline li::before{content:counter(step, decimal-leading-zero); color:var(--accent)}
 .spot-links{display:flex; flex-wrap:wrap; gap:10px}
-.spot-art{position:relative; background:var(--brand); min-height:360px; display:grid; place-items:center; overflow:hidden}
+.spot-art{position:relative; background:var(--brand); border-left:1px solid rgba(255,255,255,.1); min-height:360px; display:grid; place-items:center; overflow:hidden}
 .spot-ridges{width:130%; max-width:none}
 .ridges path{fill:none; stroke-width:1.5; stroke-linecap:round}
 .ridges circle{fill:none; stroke-width:2.2}
@@ -211,7 +211,7 @@ img{display:block; max-width:100%}
 /* ---------- responsive ---------- */
 @media (max-width: 1000px){
   .spot{grid-template-columns:1fr}
-  .spot-art{min-height:280px; order:-1}
+  .spot-art{min-height:280px; order:-1; border-left:0; border-bottom:1px solid rgba(255,255,255,.1)}
   .bg-grid{grid-template-columns:1fr}
 }
 @media (max-width: 860px){
