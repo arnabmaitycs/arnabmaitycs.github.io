@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { nav, profile } from "@/content/site";
 
-/** Fixed header: transparent over the green hero, solid once the page scrolls. */
+/** Fixed header: transparent over the blue hero, solid once the page scrolls. */
 export default function TopBar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);

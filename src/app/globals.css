@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Palette: forest green (brand), bright orange (accent), mint (soft), cream. Type: Archivo (wide cut for
+   Palette: deep blue (brand), bright orange (accent), mint (soft), cream. Type: Archivo (wide cut for
    display), JetBrains Mono for small labels.
    ========================================================================== */
 :root{
-  --brand:#0F3D2E; --accent:#FF7A1A; --soft:#BFE8CF;
-  --ink:#0B1A14; --ink-2:#26352E; --muted:#66706A;
+  --brand:#0B2A5B; --accent:#FF7A1A; --soft:#BFE8CF;
+  --ink:#0A1428; --ink-2:#24304A; --muted:#646C7A;
   --paper:#F7F2E8; --card:#FFFDF8; --line:#E6DECF; --tint:#EEE7D9;
   --sans:var(--font-sans), "Helvetica Neue", Arial, sans-serif;
   --mono:var(--font-mono), ui-monospace, Consolas, monospace;
@@ -112,7 +112,7 @@ img{display:block; max-width:100%}
 .work{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.4vw,32px)}
 .card{position:relative; background:var(--card); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);
   display:flex; flex-direction:column; transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s}
-.card:hover{transform:translateY(-6px); box-shadow:0 24px 48px -24px rgba(11,26,20,.35)}
+.card:hover{transform:translateY(-6px); box-shadow:0 24px 48px -24px rgba(10,20,40,.35)}
 .card-vis{position:relative; aspect-ratio:16/10; overflow:hidden; display:grid; place-items:center}
 .card-num{position:absolute; top:16px; right:18px; font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.9); color:var(--ink)}
 .vis-svg{width:100%; height:100%; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -120,10 +120,10 @@ img{display:block; max-width:100%}
 .vlabel{font-family:var(--mono); font-size:12px; letter-spacing:.08em}
 
 .card-registry .card-vis{background:var(--ink)}
-.card-registry .frame{fill:#1C2E26}
+.card-registry .frame{fill:#1A2740}
 .card-registry .frame.hit{fill:var(--accent)}
-.card-registry .bar{fill:#1C2E26}
-.card-registry .tick{stroke:#33473E; stroke-width:1.5}
+.card-registry .bar{fill:#1A2740}
+.card-registry .tick{stroke:#2F3D5C; stroke-width:1.5}
 .card-registry .seg{fill:var(--accent)}
 .card-registry .vlabel{fill:rgba(255,255,255,.6)}
 .card-registry .vlabel.accent{fill:var(--accent)}
@@ -135,7 +135,7 @@ img{display:block; max-width:100%}
 .card-fingerprint:hover .card-ridges{transform:rotate(8deg) scale(1.05)}
 
 .card-energy .card-vis{background:var(--accent)}
-.card-energy .grid{stroke:rgba(11,26,20,.18); stroke-dasharray:4 6}
+.card-energy .grid{stroke:rgba(10,20,40,.18); stroke-dasharray:4 6}
 .card-energy .wave{fill:none; stroke:var(--ink); stroke-width:3; stroke-linejoin:round}
 .card-energy .ebar{fill:var(--ink); opacity:.88}
 .card-energy .vlabel{fill:var(--ink)}

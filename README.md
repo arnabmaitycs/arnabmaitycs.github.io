@@ -27,7 +27,7 @@ Add a project by adding an entry to the `projects` array. The photo and CV are i
 | Path | What it is |
 | --- | --- |
 | `src/app/page.tsx` | Page layout |
-| `src/app/globals.css` | All styles: palette (forest green, orange, mint, cream), type, layout, motion |
+| `src/app/globals.css` | All styles: palette (deep blue, orange, mint, cream), type, layout, motion |
 | `src/components/Ridges.tsx` | Fingerprint ridge pattern used in the research panel and a project card (generated at build time) |
 | `src/components/Figures.tsx` | Research pipeline and the illustration on each project card |
 | `src/components/TopBar.tsx` | Sticky header with active-section highlight |
