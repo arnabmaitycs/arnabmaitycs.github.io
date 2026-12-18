@@ -27,8 +27,10 @@ Add a project by adding an entry to the `projects` array. The photo and CV are i
 | Path | What it is |
 | --- | --- |
 | `src/app/page.tsx` | Page layout |
-| `src/app/globals.css` | All styles: palette (deep blue, orange, mint, cream), type, layout, motion |
-| `src/components/Ridges.tsx` | Fingerprint ridge pattern used in the research panel and a project card (generated at build time) |
-| `src/components/Figures.tsx` | Research pipeline and the illustration on each project card |
+| `src/app/globals.css` | All styles. Navy ground; orange only marks what a system detected, plus hover and focus |
+| `src/lib/print.ts` | Generates the synthetic fingerprint and its minutiae (seeded, so it is the same every build) |
+| `src/components/PrintLoupe.tsx` | Hero fingerprint with the magnifier that reveals minutiae |
+| `src/components/Ridges.tsx` | Static fingerprint used as a project illustration |
+| `src/components/Figures.tsx` | The illustration beside each project |
 | `src/components/TopBar.tsx` | Sticky header with active-section highlight |
 | `static-version/` | The first (editorial) design as a single HTML file, kept for reference |

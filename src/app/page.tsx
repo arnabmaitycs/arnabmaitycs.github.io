@@ -1,11 +1,12 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import TopBar from "@/components/TopBar";
-import Ridges from "@/components/Ridges";
-import { Pipeline, ProjectVisual } from "@/components/Figures";
+import PrintLoupe from "@/components/PrintLoupe";
+import { ProjectVisual } from "@/components/Figures";
 import {
   activities,
   education,
-  marquee,
+  facts,
   profile,
   projects,
   publication,
@@ -14,155 +15,164 @@ import {
 } from "@/content/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const pad = (n: number) => String(n).padStart(2, "0");
 
-function SectionHead({ kicker, title, count }: { kicker: string; title: string; count?: number }) {
+/** Section heading with a short factual note on the right. */
+function Head({ title, note }: { title: string; note?: ReactNode }) {
   return (
-    <div className="sec-head">
-      <div>
-        <p className="kicker">{kicker}</p>
-        <h2 className="display">{title}</h2>
-      </div>
-      {count !== undefined && <span className="count">({pad(count)})</span>}
-    </div>
+    <header className="head">
+      <h2>{title}</h2>
+      {note && <p className="head-note">{note}</p>}
+    </header>
   );
 }
 
 export default function Home() {
-  const [first, last] = profile.name.toUpperCase().split(" ");
-  const [user, domain] = profile.email.split("@");
-
   return (
     <>
       <TopBar />
 
       {/* ===== hero ===== */}
-      <section className="hero" aria-label="Introduction">
+      <section className="hero" aria-labelledby="name">
         <div className="wrap hero-grid">
           <div className="hero-text">
-            <p className="kicker kicker-accent up d0">Research engineer · Howrah, India</p>
-            <h1 className="display hero-name">
-              <span className="line"><span className="up d1">{first}</span></span>
-              <span className="line"><span className="up d2">{last}<em>.</em></span></span>
-            </h1>
-            <p className="tagline up d3">{profile.tagline}</p>
-            <p className="hero-lede up d3">{profile.lede}</p>
-            <div className="cta up d4">
-              <a className="btn btn-accent" href="#work">See my work <span aria-hidden="true">↓</span></a>
-              <a className="btn btn-ghost" href={`mailto:${profile.email}`}>Email me</a>
-              <a className="btn btn-ghost" href={profile.linkedin} {...ext}>LinkedIn ↗</a>
-            </div>
+            <h1 id="name">{profile.name}</h1>
+            <p className="thesis">{profile.thesis}</p>
+            <p className="intro">{profile.intro}</p>
+            <p className="hero-links">
+              <a href={`mailto:${profile.email}`}>Email</a>
+              <a href={profile.linkedin} {...ext}>LinkedIn</a>
+              <a href={profile.github} {...ext}>GitHub</a>
+              <a href={profile.arxiv} {...ext}>arXiv</a>
+            </p>
           </div>
-
-          <div className="hero-photo up d2">
-            <div className="photo-stack">
-              <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={420} height={525} priority />
-            </div>
-          </div>
+          <PrintLoupe />
         </div>
-
-        <div className="marquee" aria-label="Highlights">
-          <div className="marquee-track">
-            {[0, 1].map((k) => (
-              <ul key={k} aria-hidden={k === 1 ? true : undefined}>
-                {marquee.map((m) => (
-                  <li key={m}>{m}</li>
-                ))}
-              </ul>
+        <div className="wrap">
+          <dl className="facts">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
       <main>
-        {/* ===== research ===== */}
-        <section id="research" className="section">
+        {/* ===== about ===== */}
+        <section id="about" className="section">
           <div className="wrap">
-            <SectionHead kicker="Research" title="Published work" />
-            <article className="spot">
-              <div className="spot-text">
-                <div className="chips">
-                  <span className="chip chip-accent">{publication.status}</span>
-                  <span className="chip chip-line">{publication.venueShort}</span>
-                </div>
-                <h3 className="spot-title">{publication.title}</h3>
-                <p className="spot-authors">
-                  <b>{publication.self}</b>, {publication.coauthors}
-                </p>
-                <p className="spot-venue">
-                  {publication.venueLong} · {publication.where}
-                </p>
-                <p className="spot-summary">{publication.summary}</p>
-                <Pipeline />
-                <div className="spot-links">
-                  {publication.links.map((l, i) => (
-                    <a key={l.href} className={`btn ${i === 0 ? "btn-accent" : "btn-ghost"}`} href={l.href} {...ext}>
-                      {l.label} <span aria-hidden="true">↗</span>
-                    </a>
-                  ))}
-                </div>
+            <Head title="About" note={profile.location} />
+            <div className="about">
+              <figure className="portrait">
+                <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={360} height={450} />
+              </figure>
+              <div className="bio">
+                {profile.bio.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                <dl className="bio-facts">
+                  <div>
+                    <dt>Interests</dt>
+                    <dd>{profile.interests}</dd>
+                  </div>
+                  <div>
+                    <dt>Studying</dt>
+                    <dd>{education[0].title}, {education[0].when}</dd>
+                  </div>
+                </dl>
               </div>
-              <div className="spot-art">
-                <Ridges id="spot-ridges" className="spot-ridges" />
-                <span className="spot-caption">Ridge endings, circled the way a minutiae extractor marks them</span>
-              </div>
-            </article>
+            </div>
           </div>
         </section>
 
-        {/* ===== work ===== */}
-        <section id="work" className="section">
+        {/* ===== research ===== */}
+        <section id="research" className="section">
           <div className="wrap">
-            <SectionHead kicker="Selected work" title="Things I've built" count={projects.length} />
-            <div className="work">
-              {projects.map((p, i) => (
-                <article key={p.repo} className={`card card-${p.visual}`}>
-                  <div className="card-vis">
+            <Head title="Research" note={`${publication.status} at ${publication.venueShort}`} />
+            <div className="paper">
+              <div>
+                <h3 className="paper-title">{publication.title}</h3>
+                <p className="paper-authors">
+                  <b>{publication.self}</b>, {publication.coauthors}
+                </p>
+                <p className="paper-venue">
+                  {publication.venueLong}, {publication.where}
+                </p>
+                <p className="paper-summary">{publication.summary}</p>
+                <p className="paper-links">
+                  {publication.links.map((l) => (
+                    <a key={l.href} href={l.href} {...ext}>
+                      {l.label}
+                    </a>
+                  ))}
+                </p>
+              </div>
+              <div className="method">
+                <p className="method-label">How it works</p>
+                <ol>
+                  {publication.method.map((m) => (
+                    <li key={m.step}>
+                      <h4>{m.step}</h4>
+                      <p>{m.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== projects ===== */}
+        <section id="projects" className="section section-alt">
+          <div className="wrap">
+            <Head
+              title="Projects"
+              note={
+                <a href={profile.github} {...ext}>
+                  github.com/{profile.githubHandle}
+                </a>
+              }
+            />
+            <div className="projects">
+              {projects.map((p) => (
+                <article key={p.repo} className={`project project-${p.visual}`}>
+                  <div className="project-vis">
                     <ProjectVisual kind={p.visual} />
-                    <span className="card-num">{pad(i + 1)}</span>
                   </div>
-                  <div className="card-body">
-                    <div className="card-top">
-                      <h3>
-                        <a href={p.repo} {...ext} className="card-link">
-                          {p.name}
-                        </a>
-                      </h3>
-                      <span className="arrow" aria-hidden="true">↗</span>
-                    </div>
-                    {p.subtitle && <p className="card-sub">{p.subtitle}</p>}
-                    <p className="card-desc">{p.description}</p>
-                    <ul className="tags">
-                      <li className="tag-year">{p.year}</li>
-                      {p.stack.map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ul>
+                  <div className="project-text">
+                    <p className="project-meta">
+                      <span>{p.year}</span>
+                      <a href={p.repo} {...ext}>
+                        Source on GitHub
+                      </a>
+                    </p>
+                    <h3>{p.name}</h3>
+                    {p.subtitle && <p className="project-sub">{p.subtitle}</p>}
+                    <p className="project-desc">{p.description}</p>
+                    <p className="project-stack">
+                      <span>Built with</span> {p.stack.join(", ")}
+                    </p>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="more">
-              More on GitHub:{" "}
-              <a href={profile.github} {...ext}>
-                github.com/{profile.githubHandle} ↗
-              </a>
-            </p>
           </div>
         </section>
 
         {/* ===== experience ===== */}
-        <section id="experience" className="section section-tint">
+        <section id="experience" className="section">
           <div className="wrap">
-            <SectionHead kicker="Experience" title="Where I've worked" />
-            <div className="xp">
+            <Head title="Experience" />
+            <div className="timeline">
               {roles.map((r) => (
-                <article key={r.title} className="xp-item">
-                  <div className="xp-when">{r.when}</div>
+                <article key={r.title} className="row">
+                  <p className="row-when">{r.when}</p>
                   <div>
                     <h3>{r.title}</h3>
-                    <p className="xp-org">{r.org}</p>
-                    {r.note && <p className="xp-note">{r.note}</p>}
+                    <p className="row-org">{r.org}</p>
+                    {r.note && <p className="row-note">{r.note}</p>}
                     <ul>
                       {r.points.map((pt) => (
                         <li key={pt}>{pt}</li>
@@ -173,36 +183,34 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="bg-grid">
+            <div className="lower">
               <div>
-                <p className="kicker">Toolkit</p>
-                <div className="skills">
-                  {skills.map((s) => (
-                    <div key={s.label} className="skill">
-                      <h4>{s.label}</h4>
-                      <ul className="pills">
-                        {s.value.split(", ").map((v) => (
-                          <li key={v}>{v}</li>
-                        ))}
-                      </ul>
-                    </div>
+                <h3 className="sub">Education</h3>
+                <div className="timeline">
+                  {[...education, ...activities].map((e) => (
+                    <article key={e.title} className="row row-tight">
+                      <p className="row-when">{e.when}</p>
+                      <div>
+                        <h4>{e.title}</h4>
+                        <p className="row-org">
+                          {e.detail}
+                          {e.aside && <span className="row-aside"> · {e.aside}</span>}
+                        </p>
+                      </div>
+                    </article>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="kicker">Education</p>
-                <ul className="edu">
-                  {[...education, ...activities].map((e) => (
-                    <li key={e.title}>
-                      <span className="edu-when">{e.when}</span>
-                      <h4>{e.title}</h4>
-                      <p>
-                        {e.detail}
-                        {e.aside && <span className="edu-aside"> · {e.aside}</span>}
-                      </p>
-                    </li>
+                <h3 className="sub">Tools</h3>
+                <dl className="tools">
+                  {skills.map((s) => (
+                    <div key={s.label}>
+                      <dt>{s.label}</dt>
+                      <dd>{s.value}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               </div>
             </div>
           </div>
@@ -210,20 +218,20 @@ export default function Home() {
 
         {/* ===== contact ===== */}
         <section id="contact" className="contact">
-          <div className="wrap">
-            <p className="kicker kicker-accent">Contact</p>
-            <h2 className="display contact-title">Get in touch</h2>
-            <a className="contact-mail" href={`mailto:${profile.email}`}>
-              {user}
-              <wbr />@{domain}
-            </a>
-            <div className="cta">
-              <a className="btn btn-accent" href={`mailto:${profile.email}`}>Send an email</a>
-              <a className="btn btn-ghost" href={profile.linkedin} {...ext}>LinkedIn ↗</a>
-              <a className="btn btn-ghost" href={profile.github} {...ext}>GitHub ↗</a>
-              <a className="btn btn-ghost" href={profile.arxiv} {...ext}>arXiv ↗</a>
-              <a className="btn btn-ghost" href={profile.cv} {...ext}>CV (PDF) ↗</a>
+          <div className="wrap contact-grid">
+            <div>
+              <h2>Contact</h2>
+              <p>For research collaboration or engineering roles, email is the quickest way to reach me.</p>
+              <a className="contact-mail" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
             </div>
+            <ul className="contact-links">
+              <li><a href={profile.linkedin} {...ext}>LinkedIn <span>linkedin.com/in/arnabmaity6781</span></a></li>
+              <li><a href={profile.github} {...ext}>GitHub <span>github.com/{profile.githubHandle}</span></a></li>
+              <li><a href={profile.arxiv} {...ext}>arXiv <span>2511.08119</span></a></li>
+              <li><a href={profile.cv} {...ext}>CV <span>PDF, 2 pages</span></a></li>
+            </ul>
           </div>
           <footer className="wrap footer">
             <span>© {new Date().getFullYear()} {profile.name}</span>

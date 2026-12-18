@@ -14,19 +14,23 @@ export const profile = {
   arxiv: "https://arxiv.org/abs/2511.08119",
   cv: "/Arnab_Maity_CV.pdf",
   photo: "/arnab.webp",
-  interests: ["Computer vision", "Biometrics", "Media forensics"],
-  tagline: "Computer vision for identity and authenticity.",
-  lede:
-    "I work on fingerprint recognition, synthetic-media verification, and the backend systems that move those models from a notebook into production.",
-  now:
-    "Senior Research Engineer at Faceoff Technologies, New Delhi. Undergraduate in Computer Science at Ramakrishna Mission Vidyamandira, Belur Math, with a minor in Mathematics and Statistics.",
+  thesis: "I build systems that recognise people and verify media.",
+  intro:
+    "My research is in latent fingerprint identification, published at CVIP 2025. At Faceoff Technologies I work on synthetic-media verification and fraud detection, and on the Django and Docker infrastructure that serves those models.",
+  bio: [
+    "I’m an undergraduate in Computer Science at Ramakrishna Mission Vidyamandira, Belur Math, with a minor in Mathematics and Statistics.",
+    "In the summer of 2025 I was a research fellow at IIIT Dharwad on the Science Academies’ fellowship programme. There I designed LatentPrintFormer, a model for matching partial fingerprints lifted from surfaces, with Dr. Pavan Kumar C and Prof. Raghavendra Ramachandra of NTNU, Norway.",
+    "Since April 2025 I’ve worked at Faceoff Technologies in New Delhi, on multimodal fraud detection and on checking whether video has been manipulated. I care most about data privacy and about how machine-learning systems fail under adversarial input.",
+  ],
+  interests: "Computer vision, biometrics, pattern recognition, adversarial ML",
 };
 
+/** The strip along the bottom of the hero. */
 export const facts = [
-  { label: "Currently", value: "Faceoff Technologies, New Delhi" },
-  { label: "Published", value: "CVIP 2025, IIT Ropar" },
-  { label: "Fellowship", value: "IASc · INSA · NASI SRFP 2025" },
-  { label: "Studying", value: "B.Sc. (Hons.) Computer Science" },
+  { label: "Now", value: "Senior Research Engineer, Faceoff Technologies" },
+  { label: "Paper", value: "LatentPrintFormer, CVIP 2025" },
+  { label: "Fellowship", value: "IASc–INSA–NASI SRFP, IIIT Dharwad" },
+  { label: "Studying", value: "B.Sc. Computer Science, RKM Vidyamandira" },
 ];
 
 export const publication = {
@@ -42,6 +46,12 @@ export const publication = {
     { label: "arXiv:2511.08119", href: "https://arxiv.org/abs/2511.08119" },
     { label: "DOI", href: "https://doi.org/10.48550/arXiv.2511.08119" },
     { label: "Code", href: "https://github.com/arnabmaitycs/latent_fingerprint" },
+  ],
+  method: [
+    { step: "Enhance", text: "An orientation field of the ridge flow steers Gabor filters that clean up the noisy latent print." },
+    { step: "Encode", text: "Two branches read the print: EfficientNet-B0 with spatial attention for fine ridge detail, and a Swin-Tiny transformer for the overall ridge pattern." },
+    { step: "Match", text: "The combined embedding is compared with every enrolled print in the gallery by cosine similarity." },
+    { step: "Evaluate", text: "Results are reported as Rank-N identification accuracy, ROC curves and equal error rate." },
   ],
   summary:
     "Latent prints lifted from crime scenes are partial, smudged and buried in background noise, which makes matching them against clean rolled or slap prints difficult. LatentPrintFormer enhances each probe with orientation-guided Gabor filtering, then combines an EfficientNet-B0 branch with spatial attention, for local ridge detail, and a Swin-Tiny transformer, for the global ridge flow. Probes are matched against an enrolled gallery by cosine similarity and evaluated on Rank-N accuracy, ROC and equal error rate.",
@@ -159,20 +169,9 @@ export const activities: Entry[] = [
 ];
 
 export const nav = [
+  { id: "about", label: "About" },
   { id: "research", label: "Research" },
-  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
-];
-
-export const marquee = [
-  "CVIP 2025 · IIT Ropar",
-  "Faceoff Technologies",
-  "IASc · INSA · NASI Fellow",
-  "Latent fingerprints",
-  "Deepfake forensics",
-  "PyTorch",
-  "FAISS",
-  "Django",
-  "Docker",
 ];

@@ -3,17 +3,14 @@
 import { useEffect, useState } from "react";
 import { nav, profile } from "@/content/site";
 
-/** Fixed header: transparent over the blue hero, solid once the page scrolls. */
+/** Sticky header; underlines the section currently in view. */
 export default function TopBar() {
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
       if (window.scrollY < 200) setActive(null);
     };
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const io = new IntersectionObserver(
@@ -32,22 +29,21 @@ export default function TopBar() {
   }, []);
 
   return (
-    <header className={`topbar${scrolled ? " solid" : ""}`}>
+    <header className="topbar">
       <div className="wrap topbar-in">
-        <a className="logo" href="#" aria-label={`${profile.name}, back to top`}>
-          <span className="logo-mark">AM</span>
-          <span className="logo-name">{profile.name}</span>
+        <a className="brand" href="#">
+          {profile.name}
         </a>
         <nav className="nav" aria-label="Sections">
           {nav.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className={active === id ? "active" : undefined}>
+            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>
               {label}
             </a>
           ))}
+          <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="nav-cv">
+            CV (PDF)
+          </a>
         </nav>
-        <a className="btn btn-accent btn-sm" href={profile.cv} target="_blank" rel="noopener noreferrer">
-          CV <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </header>
   );
